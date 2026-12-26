@@ -1,0 +1,39 @@
+@host = http://localhost:8080
+@id = 00000000-0000-0000-0000-000000000000
+
+### Listar
+GET {{host}}/api/usuarios?page=0&size=20&sort=email,asc
+
+### Obtener uno
+GET {{host}}/api/usuarios/{{id}}
+
+### Crear
+POST {{host}}/api/usuarios
+Content-Type: application/json
+
+{
+  "email": "ana@ejemplo.com",
+  "password": "secreta",
+  "habilitado": true,
+  "admin": false
+}
+
+### Crear con datos inválidos: 400 con el error de cada campo
+POST {{host}}/api/usuarios
+Content-Type: application/json
+
+{
+  "email": "no-es-un-correo"
+}
+
+### Modificar: el email no se modifica; lo que no viene conserva su valor
+PUT {{host}}/api/usuarios/{{id}}
+Content-Type: application/json
+
+{
+  "habilitado": false,
+  "admin": false
+}
+
+### Eliminar
+DELETE {{host}}/api/usuarios/{{id}}
